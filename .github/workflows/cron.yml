@@ -1,0 +1,17 @@
+name: prova cron
+
+# Prova temporanea: dice se un cron di GitHub Actions parte in questa organizzazione. Il primo,
+# quello della notte di PredictionLabSrl/system, non è partito il 2026-12-07. Ogni cinque minuti,
+# il minimo che GitHub ammette; si disattiva a prova finita.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions: {}
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "event ${{ github.event_name }}, schedule '${{ github.event.schedule }}', started $(date -u +%FT%TZ)"
